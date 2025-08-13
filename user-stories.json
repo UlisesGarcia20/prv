@@ -1,0 +1,527 @@
+{
+  "project": {
+    "name": "Pravia CRM with AI",
+    "description": "OIS Compliance Submission Portal - Government document management system",
+    "version": "1.0.0",
+    "technology_stack": {
+      "frontend": "Next.js 15, TypeScript, Tailwind CSS, Shadcn/ui",
+      "backend": "Next.js API Routes, MySQL",
+      "database": "MySQL 8.0",
+      "authentication": "bcryptjs for password hashing"
+    }
+  },
+  "user_stories": [
+    {
+      "id": "US-001",
+      "title": "Dashboard Overview",
+      "description": "As a compliance officer, I want to see an overview of all required compliance documents so that I can quickly understand the status of our submissions.",
+      "acceptance_criteria": [
+        "Display 4 fixed document types: Technology Recovery Plan Designation Letter, Technology Recovery Plan Certification, Technology Recovery Plan, System Security Plan",
+        "Show status badges (Completed, In Progress, Pending) for each document type",
+        "Display due dates and last submission dates",
+        "Show statistics: Total Submissions, Approved, In Progress",
+        "Provide quick action cards for common tasks"
+      ],
+      "priority": "High",
+      "status": "Completed",
+      "epic": "Dashboard Management"
+    },
+    {
+      "id": "US-002",
+      "title": "Document Status Tracking",
+      "description": "As a user, I want to see the current status of each compliance document so that I can track progress and identify overdue items.",
+      "acceptance_criteria": [
+        "Status determined by latest submission for current year",
+        "Color-coded badges: Green (Completed), Yellow (In Progress), Gray (Pending)",
+        "Show submission dates and approval dates",
+        "Indicate overdue documents from previous years"
+      ],
+      "priority": "High",
+      "status": "Completed",
+      "epic": "Document Management"
+    },
+    {
+      "id": "US-003",
+      "title": "Document Details View",
+      "description": "As a user, I want to view detailed information about a specific document type so that I can see submission history and current status.",
+      "acceptance_criteria": [
+        "Display document type information and requirements",
+        "Show submission history with dates and statuses",
+        "Display file attachments with PDF viewing capability",
+        "Show reviewer and approver information",
+        "Display comments and rejection reasons if applicable"
+      ],
+      "priority": "High",
+      "status": "Completed",
+      "epic": "Document Management"
+    },
+    {
+      "id": "US-004",
+      "title": "PDF Document Upload",
+      "description": "As a submitter, I want to upload PDF documents for compliance so that I can submit required documentation.",
+      "acceptance_criteria": [
+        "Support PDF file uploads only",
+        "File size validation (max 10MB)",
+        "Form fields: document type, title, description, version, fiscal year, comments",
+        "Client-side validation for required fields",
+        "Progress indication during upload",
+        "Success/error feedback"
+      ],
+      "priority": "High",
+      "status": "Completed",
+      "epic": "Document Submission"
+    },
+    {
+      "id": "US-005",
+      "title": "PDF Document Viewing",
+      "description": "As a user, I want to view uploaded PDF documents so that I can review compliance submissions.",
+      "acceptance_criteria": [
+        "Click file icon to open PDF in new tab",
+        "View PDF button in document details",
+        "Handle cases where no PDF is available",
+        "Proper error handling for missing files"
+      ],
+      "priority": "Medium",
+      "status": "Completed",
+      "epic": "Document Management"
+    },
+    {
+      "id": "US-006",
+      "title": "PDF Document Download",
+      "description": "As a user, I want to download PDF documents so that I can save them locally for offline review.",
+      "acceptance_criteria": [
+        "Download button in submissions table",
+        "Download button in document details",
+        "Use original filename or document title",
+        "Handle download errors gracefully"
+      ],
+      "priority": "Medium",
+      "status": "Completed",
+      "epic": "Document Management"
+    },
+    {
+      "id": "US-007",
+      "title": "Submissions Management",
+      "description": "As a compliance officer, I want to view all submissions in a table format so that I can manage and track all compliance documents.",
+      "acceptance_criteria": [
+        "Display submissions in sortable table",
+        "Columns: Title, Document Type, Organization, Submitted By, Signed Date, Submission Source, Status, Actions",
+        "Status badges with appropriate colors",
+        "Search functionality",
+        "Export capability",
+        "Statistics cards showing totals"
+      ],
+      "priority": "High",
+      "status": "Completed",
+      "epic": "Submissions Management"
+    },
+    {
+      "id": "US-008",
+      "title": "Contact Management",
+      "description": "As an admin, I want to manage organization contacts and team members so that I can maintain user access and roles.",
+      "acceptance_criteria": [
+        "Display contacts in table format",
+        "Columns: Full Name, Organization Name, Job Title, Email, Cell Phone, Role, Status",
+        "Show active/inactive status",
+        "Search functionality",
+        "Statistics showing total contacts and organizations"
+      ],
+      "priority": "High",
+      "status": "Completed",
+      "epic": "User Management"
+    },
+    {
+      "id": "US-009",
+      "title": "Add New Contact",
+      "description": "As an admin, I want to add new contacts to the system so that I can grant access to new team members.",
+      "acceptance_criteria": [
+        "Form with required fields: organization, first name, last name, email, username, password, role",
+        "Optional fields: phone, job title, status",
+        "Role selection: admin, compliance_officer, submitter, reviewer, approver",
+        "Password hashing for security",
+        "Validation for unique username and email",
+        "Organization dropdown from database",
+        "Success/error feedback"
+      ],
+      "priority": "High",
+      "status": "Completed",
+      "epic": "User Management"
+    },
+    {
+      "id": "US-010",
+      "title": "Navigation and Layout",
+      "description": "As a user, I want consistent navigation and layout across all pages so that I can easily move between different sections.",
+      "acceptance_criteria": [
+        "Consistent header with portal name and navigation",
+        "Sidebar with department badge and navigation links",
+        "Responsive design for different screen sizes",
+        "Active state indicators for current page",
+        "Breadcrumb navigation where appropriate"
+      ],
+      "priority": "Medium",
+      "status": "Completed",
+      "epic": "User Experience"
+    },
+    {
+      "id": "US-011",
+      "title": "Quick Actions",
+      "description": "As a user, I want quick access to common actions so that I can efficiently perform frequent tasks.",
+      "acceptance_criteria": [
+        "Submit New Document card linking to upload page",
+        "View All Submissions card linking to submissions page",
+        "Manage Team card linking to contacts page",
+        "Hover effects and proper cursor indicators"
+      ],
+      "priority": "Medium",
+      "status": "Completed",
+      "epic": "User Experience"
+    },
+    {
+      "id": "US-012",
+      "title": "Database Integration",
+      "description": "As a system administrator, I want the application to integrate with a MySQL database so that data is persistently stored and managed.",
+      "acceptance_criteria": [
+        "MySQL database with proper schema",
+        "Connection pooling for performance",
+        "Proper error handling for database operations",
+        "Data validation and sanitization",
+        "Transaction support for data integrity"
+      ],
+      "priority": "High",
+      "status": "Completed",
+      "epic": "System Architecture"
+    },
+    {
+      "id": "US-013",
+      "title": "API Endpoints",
+      "description": "As a developer, I want RESTful API endpoints so that the frontend can communicate with the backend securely.",
+      "acceptance_criteria": [
+        "GET /api/organizations - Fetch organizations",
+        "POST /api/contacts - Create new contact",
+        "POST /api/upload - Upload documents",
+        "Proper HTTP status codes",
+        "JSON response format",
+        "Error handling and validation"
+      ],
+      "priority": "High",
+      "status": "Completed",
+      "epic": "System Architecture"
+    },
+    {
+      "id": "US-014",
+      "title": "Security Implementation",
+      "description": "As a security officer, I want the application to implement proper security measures so that sensitive data is protected.",
+      "acceptance_criteria": [
+        "Password hashing using bcryptjs",
+        "Input validation and sanitization",
+        "SQL injection prevention",
+        "File upload security",
+        "Unique constraint enforcement"
+      ],
+      "priority": "High",
+      "status": "Completed",
+      "epic": "Security"
+    },
+    {
+      "id": "US-015",
+      "title": "Responsive Design",
+      "description": "As a user, I want the application to work on different devices and screen sizes so that I can access it from anywhere.",
+      "acceptance_criteria": [
+        "Mobile-responsive layout",
+        "Tablet-friendly design",
+        "Desktop optimization",
+        "Flexible grid system",
+        "Touch-friendly interface elements"
+      ],
+      "priority": "Medium",
+      "status": "Completed",
+      "epic": "User Experience"
+    },
+    {
+      "id": "US-016",
+      "title": "Error Handling",
+      "description": "As a user, I want clear error messages and proper error handling so that I understand what went wrong and how to fix it.",
+      "acceptance_criteria": [
+        "User-friendly error messages",
+        "Form validation feedback",
+        "Database error handling",
+        "File upload error handling",
+        "Network error handling"
+      ],
+      "priority": "Medium",
+      "status": "Completed",
+      "epic": "User Experience"
+    },
+    {
+      "id": "US-017",
+      "title": "Data Validation",
+      "description": "As a system administrator, I want proper data validation so that only valid data is stored in the database.",
+      "acceptance_criteria": [
+        "Client-side validation for immediate feedback",
+        "Server-side validation for security",
+        "Required field validation",
+        "Email format validation",
+        "File type and size validation"
+      ],
+      "priority": "High",
+      "status": "Completed",
+      "epic": "Data Integrity"
+    },
+    {
+      "id": "US-018",
+      "title": "Status Management",
+      "description": "As a compliance officer, I want to track document status changes so that I can monitor the approval process.",
+      "acceptance_criteria": [
+        "Status tracking: draft, submitted, under_review, approved, rejected, pending_changes",
+        "Status history tracking",
+        "Status change notifications",
+        "Status-based filtering and sorting"
+      ],
+      "priority": "Medium",
+      "status": "Completed",
+      "epic": "Document Management"
+    },
+    {
+      "id": "US-019",
+      "title": "Organization Management",
+      "description": "As an admin, I want to manage organizations so that I can control access and data segregation.",
+      "acceptance_criteria": [
+        "Organization creation and management",
+        "Organization-specific data access",
+        "Organization contact management",
+        "Organization status tracking"
+      ],
+      "priority": "Medium",
+      "status": "Completed",
+      "epic": "User Management"
+    },
+    {
+      "id": "US-020",
+      "title": "Audit Trail",
+      "description": "As a compliance officer, I want to track all system activities so that I can maintain audit compliance.",
+      "acceptance_criteria": [
+        "User action logging",
+        "Document submission tracking",
+        "Status change logging",
+        "Access log maintenance"
+      ],
+      "priority": "Low",
+      "status": "Partially Completed",
+      "epic": "Compliance"
+    }
+  ],
+  "epics": [
+    {
+      "id": "EPIC-001",
+      "name": "Dashboard Management",
+      "description": "Core dashboard functionality for document overview and status tracking",
+      "user_stories": ["US-001", "US-002", "US-003"]
+    },
+    {
+      "id": "EPIC-002",
+      "name": "Document Management",
+      "description": "Document upload, viewing, and management capabilities",
+      "user_stories": ["US-004", "US-005", "US-006", "US-018"]
+    },
+    {
+      "id": "EPIC-003",
+      "name": "Submissions Management",
+      "description": "Comprehensive submissions tracking and management",
+      "user_stories": ["US-007"]
+    },
+    {
+      "id": "EPIC-004",
+      "name": "User Management",
+      "description": "Contact and user management functionality",
+      "user_stories": ["US-008", "US-009", "US-019"]
+    },
+    {
+      "id": "EPIC-005",
+      "name": "User Experience",
+      "description": "UI/UX improvements and responsive design",
+      "user_stories": ["US-010", "US-011", "US-015", "US-016"]
+    },
+    {
+      "id": "EPIC-006",
+      "name": "System Architecture",
+      "description": "Backend infrastructure and API development",
+      "user_stories": ["US-012", "US-013"]
+    },
+    {
+      "id": "EPIC-007",
+      "name": "Security",
+      "description": "Security implementation and data protection",
+      "user_stories": ["US-014"]
+    },
+    {
+      "id": "EPIC-008",
+      "name": "Data Integrity",
+      "description": "Data validation and integrity measures",
+      "user_stories": ["US-017"]
+    },
+    {
+      "id": "EPIC-009",
+      "name": "Compliance",
+      "description": "Compliance and audit functionality",
+      "user_stories": ["US-020"]
+    }
+  ],
+  "database_schema": {
+    "tables": [
+      {
+        "name": "organizations",
+        "description": "Government organizations using the system",
+        "key_fields": ["id", "name", "code", "status"]
+      },
+      {
+        "name": "users",
+        "description": "System users with roles and permissions",
+        "key_fields": ["id", "organization_id", "username", "email", "role", "is_active"]
+      },
+      {
+        "name": "document_types",
+        "description": "Types of compliance documents",
+        "key_fields": ["id", "name", "code", "required", "frequency"]
+      },
+      {
+        "name": "submissions",
+        "description": "Document submissions with status tracking",
+        "key_fields": ["id", "organization_id", "document_type_id", "submitted_by", "status", "file_path"]
+      },
+      {
+        "name": "submission_status_history",
+        "description": "History of status changes for submissions",
+        "key_fields": ["id", "submission_id", "previous_status", "new_status", "changed_by"]
+      },
+      {
+        "name": "submission_comments",
+        "description": "Comments and reviews on submissions",
+        "key_fields": ["id", "submission_id", "user_id", "comment", "is_internal"]
+      },
+      {
+        "name": "submission_attachments",
+        "description": "Additional files attached to submissions",
+        "key_fields": ["id", "submission_id", "file_name", "file_path"]
+      },
+      {
+        "name": "notifications",
+        "description": "System notifications for users",
+        "key_fields": ["id", "user_id", "type", "message", "is_read"]
+      },
+      {
+        "name": "audit_log",
+        "description": "System activity audit trail",
+        "key_fields": ["id", "user_id", "action", "details", "created_at"]
+      },
+      {
+        "name": "system_settings",
+        "description": "System configuration settings",
+        "key_fields": ["id", "setting_key", "setting_value", "description"]
+      }
+    ],
+    "views": [
+      {
+        "name": "submissions_view",
+        "description": "Comprehensive view of submissions with related data",
+        "purpose": "Simplified data access for submissions listing"
+      },
+      {
+        "name": "compliance_stats_view",
+        "description": "Compliance statistics by organization",
+        "purpose": "Dashboard statistics and reporting"
+      }
+    ]
+  },
+  "technical_components": {
+    "pages": [
+      {
+        "path": "/",
+        "name": "Home Page",
+        "description": "Landing page with portal overview"
+      },
+      {
+        "path": "/dashboard",
+        "name": "Dashboard",
+        "description": "Main dashboard with document status overview"
+      },
+      {
+        "path": "/dashboard/[id]",
+        "name": "Document Details",
+        "description": "Detailed view of specific document type"
+      },
+      {
+        "path": "/submissions",
+        "name": "Submissions",
+        "description": "Table view of all submissions"
+      },
+      {
+        "path": "/contacts",
+        "name": "Contacts",
+        "description": "Contact management page"
+      },
+      {
+        "path": "/contacts/add",
+        "name": "Add Contact",
+        "description": "Form to add new contacts"
+      },
+      {
+        "path": "/upload",
+        "name": "Upload Document",
+        "description": "Document upload form"
+      }
+    ],
+    "api_endpoints": [
+      {
+        "method": "GET",
+        "path": "/api/organizations",
+        "description": "Fetch all organizations"
+      },
+      {
+        "method": "POST",
+        "path": "/api/contacts",
+        "description": "Create new contact"
+      },
+      {
+        "method": "POST",
+        "path": "/api/upload",
+        "description": "Upload document file"
+      }
+    ],
+    "components": [
+      {
+        "name": "FileIcon",
+        "description": "PDF file icon with click-to-view functionality"
+      },
+      {
+        "name": "ViewPDFButton",
+        "description": "Button component for viewing PDFs"
+      },
+      {
+        "name": "DownloadPDFButton",
+        "description": "Button component for downloading PDFs"
+      }
+    ]
+  },
+  "deployment": {
+    "database_setup": {
+      "scripts": [
+        "setup_database.ps1",
+        "setup_database.sh",
+        "database.sql",
+        "database_config.sql"
+      ],
+      "documentation": [
+        "README_DATABASE.md",
+        "DATABASE_SETUP.md"
+      ]
+    },
+    "environment": {
+      "required_variables": [
+        "DB_HOST",
+        "DB_USER",
+        "DB_PASSWORD",
+        "DB_NAME"
+      ]
+    }
+  }
+} 
